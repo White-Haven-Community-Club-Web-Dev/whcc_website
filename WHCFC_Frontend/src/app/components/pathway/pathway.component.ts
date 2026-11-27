@@ -14,15 +14,13 @@ export interface PathwayStageBlok {
   details?: string;
 }
 
-/** Content of the Storyblok story `pathway` (content type `pathwayDefinition`). */
-export interface PathwayDefinitionContent {
+/** Storyblok block `pathwayDefinition`, nested in the `pathway` field of `pathwayBlock`. */
+export interface PathwayDefinitionBlok {
+  _uid?: string;
+  component?: string;
   eyebrow?: string;
   title?: string;
   stages?: PathwayStageBlok[];
-}
-
-export interface PathwayStoryReference {
-  content?: PathwayDefinitionContent;
 }
 
 export interface PathwayLink {
@@ -34,11 +32,8 @@ export interface PathwayLink {
 
 /** Storyblok block `pathwayBlock`. */
 export interface PathwayBlok {
-  /**
-   * Reference to the `pathway` story. It arrives as the story object when the relation
-   * `pathwayBlock.pathway` is resolved, and as a uuid string when it is not.
-   */
-  pathway?: PathwayStoryReference | string | (PathwayStoryReference | string)[] | null;
+  /** Blocks field that holds one `pathwayDefinition`, so the stages live on the page itself. */
+  pathway?: PathwayDefinitionBlok[] | null;
   layout?: PathwayLayout;
   currentStage?: string;
   currentStageLabel?: string;
@@ -184,10 +179,10 @@ export class PathwayComponent {
     return layout === 'program' || layout === 'compact' ? layout : 'full';
   });
 
-  private readonly definition = computed<PathwayDefinitionContent | undefined>(() => {
-    const reference = this.blok().pathway;
-    const story = Array.isArray(reference) ? reference[0] : reference;
-    return story && typeof story === 'object' ? story.content : undefined;
+  private readonly definition = computed<PathwayDefinitionBlok | undefined>(() => {
+    const pathway = this.blok().pathway;
+    const definition = Array.isArray(pathway) ? pathway[0] : undefined;
+    return definition && typeof definition === 'object' ? definition : undefined;
   });
 
   readonly eyebrow = computed(() => text(this.definition()?.eyebrow));
@@ -200,7 +195,7 @@ export class PathwayComponent {
     const named = (Array.isArray(stages) ? stages : []).filter((stage) => text(stage?.name));
     const current = text(this.blok().currentStage);
     return named.map((stage, index) => {
-      const key = text(stage.key) || text(stage._uid) || String(index + 1);
+      const key = text(stage.key) || idPart(text(stage.name));
       const name = text(stage.name);
       const panels = [
         { kind: 'impact', label: 'Impact', text: text(stage.impact) },
@@ -216,7 +211,7 @@ export class PathwayComponent {
         endOfRow: index % 3 === 2,
         panels: panels
           .filter((panel) => panel.text)
-          .map((panel) => ({ id: `${this.uid}-${idPart(key)}-${panel.kind}`, label: panel.label, text: panel.text })),
+          .map((panel) => ({ id: `${this.uid}-${index + 1}-${panel.kind}`, label: panel.label, text: panel.text })),
       };
     });
   });

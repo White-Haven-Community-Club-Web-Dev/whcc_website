@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PathwayBlok, PathwayComponent, PathwayStageBlok } from './pathway.component';
+import { PathwayBlok, PathwayComponent, PathwayDefinitionBlok, PathwayStageBlok } from './pathway.component';
 
 describe('PathwayComponent', () => {
   let fixture: ComponentFixture<PathwayComponent>;
 
   // Fixture: the six stages of the WHCC Development Pathway document of November 18, 2026.
-  // In production this content comes from the Storyblok story `pathway`.
+  // In production this content comes from the `pathwayDefinition` block nested in `pathwayBlock`.
   const stages: PathwayStageBlok[] = [
     {
       key: 'participate',
@@ -46,7 +46,7 @@ describe('PathwayComponent', () => {
     },
   ];
   const names = ['Participate', 'Develop', 'Lead', 'Coach', 'Mentor', 'Create/Deliver'];
-  const pathway = { content: { eyebrow: 'Our Pathway', title: 'WHCC Development Pathway', stages } };
+  const pathway: PathwayDefinitionBlok[] = [{ component: 'pathwayDefinition', eyebrow: 'Our Pathway', title: 'WHCC Development Pathway', stages }];
   const blok: PathwayBlok = { pathway, layout: 'full' };
 
   beforeEach(() => {
@@ -62,7 +62,7 @@ describe('PathwayComponent', () => {
 
   function withStage(index: number, changes: Partial<PathwayStageBlok>): PathwayBlok {
     const changed = stages.map((stage, i) => (i === index ? { ...stage, ...changes } : stage));
-    return { ...blok, pathway: { content: { ...pathway.content, stages: changed } } };
+    return { ...blok, pathway: [{ ...pathway[0], stages: changed }] };
   }
 
   function stageNames(element: HTMLElement, selector: string): (string | undefined)[] {
@@ -205,8 +205,7 @@ describe('PathwayComponent', () => {
 
   it('omits empty optional fields', () => {
     const stage = { ...stages[0], impact: ' ', details: '' };
-    const content = { stages: [stage, ...stages.slice(1)] };
-    const element = render({ pathway: { content }, layout: 'full' });
+    const element = render({ pathway: [{ stages: [stage, ...stages.slice(1)] }], layout: 'full' });
     expect(element.querySelector('h2')).toBeNull();
     expect(element.querySelector('section')?.hasAttribute('aria-labelledby')).toBeFalse();
     expect(element.querySelector('[data-stage="participate"] button')).toBeNull();
@@ -216,12 +215,22 @@ describe('PathwayComponent', () => {
     expect(element.textContent).not.toContain('null');
   });
 
-  it('renders nothing until the pathway story is available', () => {
-    for (const value of [{}, { pathway: null }, { pathway: 'a1b2c3d4-0000-0000-0000-000000000000' }, { pathway: { content: {} } }, { pathway: { content: { stages: [] } } }] as PathwayBlok[]) {
+  it('renders nothing while the block has no stages', () => {
+    for (const value of [{}, { pathway: null }, { pathway: [] }, { pathway: [{}] }, { pathway: [{ stages: [] }] }] as PathwayBlok[]) {
       const element = render({ ...value, layout: 'full' });
       expect(element.querySelector('section')).toBeNull();
       expect(element.textContent?.trim()).toBe('');
     }
+  });
+
+  it('works without stage keys and keeps panel ids unique when names repeat', () => {
+    const sample = Array.from({ length: 6 }, () => ({ component: 'pathwayStage', name: 'Sample', experience: 'Sample', impact: 'Sample', details: 'Sample' }));
+    const element = render({ ...blok, pathway: [{ title: 'Sample Title', stages: [{ ...sample[0], name: 'Create/Deliver' }, ...sample.slice(1)] }], currentStage: 'create-deliver' });
+    expect(element.querySelectorAll('ol > li').length).toBe(6);
+    expect(element.querySelectorAll('[aria-current="step"]').length).toBe(1);
+    const ids = Array.from(element.querySelectorAll('[id]')).map((node) => node.id);
+    expect(ids.length).toBe(13);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('follows content changes from the CMS', () => {
