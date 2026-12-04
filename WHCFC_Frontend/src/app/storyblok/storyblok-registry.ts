@@ -10,7 +10,9 @@ export const STORYBLOK_REGISTRY: StoryblokComponentsMap = {
     campaignBanner: () =>
     import('../components/campaign-banner/campaign-banner.component')
         .then(m => m.CampaignBannerComponent),
-
+    announcementCarousel: () =>
+    import('../components/announcement-carousel/announcement-carousel.component')
+        .then(m => m.AnnouncementCarouselComponent),
     heroSection: () =>
         import('../components/hero/hero.component').then(m => m.HeroComponent),
 

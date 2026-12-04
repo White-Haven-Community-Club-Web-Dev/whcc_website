@@ -1,6 +1,5 @@
-
 <section
-  class="grid w-full grid-cols-1 overflow-hidden
+  class="grid h-full w-full grid-cols-1 overflow-hidden
          bg-[#004D3B] lg:grid-cols-[55%_45%]"
   aria-label="Featured program"
 >
@@ -29,8 +28,11 @@
   <div
     class="relative isolate flex flex-col justify-center
            overflow-hidden bg-[#004D3B]
-           px-6 py-8 text-white
-           sm:px-10 lg:px-14 lg:py-6"
+           px-6 pt-8 text-white
+           sm:px-10 lg:px-14 lg:pt-6"
+    [class.pb-8]="!reserveControlsSpace()"
+    [class.lg:pb-6]="!reserveControlsSpace()"
+    [class.pb-16]="reserveControlsSpace()"
   >
     <!-- Decorative Soccer Ball -->
     <img
@@ -76,46 +78,69 @@
         </h2>
       }
 
+      <!-- Campaign Description -->
+      @if (blok()?.description) {
+        <p
+          class="mb-5 max-w-prose text-base
+                 leading-relaxed text-white"
+        >
+          {{ blok()?.description }}
+        </p>
+      }
+
+      <!-- Campaign Highlight -->
+      @if (blok()?.highlightText) {
+        <p
+          class="mb-5 text-xl font-bold
+                 text-[#FFD700] sm:text-2xl"
+        >
+          {{ blok()?.highlightText }}
+        </p>
+      }
+
       <!-- Program Details -->
-      <div class="mb-6 space-y-3 text-sm sm:text-base">
+      @if (hasProgramDetails()) {
+        <div class="mb-6 space-y-3 text-sm sm:text-base">
 
-        <!-- Date -->
-        @if (blok()?.startDate || blok()?.endDate) {
-          <div class="flex items-start gap-3">
-            <span aria-hidden="true" class="text-xl">📅</span>
+          <!-- Date -->
+          @if (blok()?.startDate || blok()?.endDate) {
+            <div class="flex items-start gap-3">
+              <span aria-hidden="true" class="text-xl">📅</span>
 
-            <span>
-              @if (blok()?.startDate) {
-                {{ blok()?.startDate | date:'MMMM d, y' }}
-              }
+              <span>
+                @if (blok()?.startDate) {
+                  {{ blok()?.startDate | date:'MMMM d, y' }}
+                }
 
-              @if (blok()?.startDate && blok()?.endDate) {
-                -
-              }
+                @if (blok()?.startDate && blok()?.endDate) {
+                  -
+                }
 
-              @if (blok()?.endDate) {
-                {{ blok()?.endDate | date:'MMMM d, y' }}
-              }
-            </span>
-          </div>
-        }
+                @if (blok()?.endDate) {
+                  {{ blok()?.endDate | date:'MMMM d, y' }}
+                }
+              </span>
+            </div>
+          }
 
-        <!-- Location -->
-        @if (blok()?.location) {
-          <div class="flex items-start gap-3">
-            <span aria-hidden="true" class="text-xl">📍</span>
-            <span>{{ blok()?.location }}</span>
-          </div>
-        }
+          <!-- Location -->
+          @if (blok()?.location) {
+            <div class="flex items-start gap-3">
+              <span aria-hidden="true" class="text-xl">📍</span>
+              <span>{{ blok()?.location }}</span>
+            </div>
+          }
 
-        <!-- Category -->
-        @if (blok()?.category) {
-          <div class="flex items-start gap-3">
-            <span aria-hidden="true" class="text-xl">👥</span>
-            <span>{{ blok()?.category }}</span>
-          </div>
-        }
-      </div>
+          <!-- Category -->
+          @if (blok()?.category) {
+            <div class="flex items-start gap-3">
+              <span aria-hidden="true" class="text-xl">👥</span>
+              <span>{{ blok()?.category }}</span>
+            </div>
+          }
+
+        </div>
+      }
 
       <!-- Registration Button -->
       @if (blok()?.buttonText && bannerUrl()) {

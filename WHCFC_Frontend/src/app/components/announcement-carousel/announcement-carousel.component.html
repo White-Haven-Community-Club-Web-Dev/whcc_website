@@ -1,0 +1,87 @@
+@if (slides().length > 0) {
+  <section
+    class="relative isolate"
+    aria-label="Announcements"
+    aria-roledescription="carousel"
+    (focusin)="onFocusIn($event)"
+  >
+<!-- Carousel viewport -->
+<div class="overflow-hidden">
+
+  <!-- Slide track -->
+  <div
+    class="grid grid-flow-col auto-cols-[100%]
+           transition-transform duration-1000 ease-in-out
+           motion-reduce:transition-none"
+    [style.transform]="`translateX(-${activeIndex() * 100}%)`"
+    [attr.aria-live]="isPlaying() ? 'off' : 'polite'"
+  >
+    @for (slide of slides(); track $index) {
+      <div
+        class="min-w-0 [&>campaign-banner]:block
+               [&>campaign-banner]:h-full"
+        role="group"
+        aria-roledescription="slide"
+        [attr.aria-label]="
+          ($index + 1) + ' of ' + slides().length
+        "
+        [attr.aria-hidden]="
+          activeIndex() === $index ? null : 'true'
+        "
+        [attr.inert]="
+          activeIndex() === $index ? null : ''
+        "
+      >
+        <campaign-banner
+          [blok]="slide"
+          [reserveControlsSpace]="hasMultipleSlides()"
+        />
+      </div>
+    }
+  </div>
+
+</div>
+
+  <!-- Carousel Controls Overlay -->
+  @if (hasMultipleSlides()) {
+    <div
+      class="absolute inset-x-0 bottom-3 z-10
+            flex justify-center"
+      role="group"
+      aria-label="Announcement controls"
+    >
+      <div class="flex items-center px-1 text-white drop-shadow-md">
+
+        <!-- Announcement Dots -->
+        @for (slide of slides(); track $index) {
+          <button
+            type="button"
+            class="flex h-10 w-10 items-center
+                  justify-center rounded-full
+                  focus-visible:outline
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-2
+                  focus-visible:outline-white"
+            [attr.aria-label]="
+              'Show announcement ' + ($index + 1)
+            "
+            [attr.aria-current]="
+              activeIndex() === $index ? 'true' : null
+            "
+            (click)="goToSlide($index)"
+          >
+            <span
+              aria-hidden="true"
+              class="h-2.5 w-2.5 rounded-full
+                    border border-white"
+              [class.bg-white]="activeIndex() === $index"
+              [class.bg-transparent]="activeIndex() !== $index"
+            ></span>
+          </button>
+        }
+
+      </div>
+    </div>
+  }
+  </section>
+}
