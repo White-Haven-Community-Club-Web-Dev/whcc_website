@@ -1,4 +1,3 @@
-
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,6 +21,8 @@ export interface CampaignBannerData {
   tag?: string;
   titleHighlighted?: string;
   title?: string;
+  description?: string;
+  highlightText?: string;
   startDate?: string;
   endDate?: string;
   location?: string;
@@ -38,9 +39,22 @@ export interface CampaignBannerData {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CampaignBannerComponent {
-  blok = input<CampaignBannerData>();
+  readonly blok = input<CampaignBannerData>();
 
-  bannerUrl = computed(() => {
+  readonly reserveControlsSpace = input(false);
+
+  readonly hasProgramDetails = computed(() => {
+    const banner = this.blok();
+
+    return !!(
+      banner?.startDate ||
+      banner?.endDate ||
+      banner?.location ||
+      banner?.category
+    );
+  });
+  
+  readonly bannerUrl = computed(() => {
     const link = this.blok()?.buttonLink;
 
     if (!link) return '';
@@ -56,9 +70,7 @@ export class CampaignBannerComponent {
     return link.url || link.cached_url || '';
   });
 
-  isExternalLink = computed(() => {
-    const link = this.blok()?.buttonLink;
-
-    return link?.linktype === 'url';
-  });
+  readonly isExternalLink = computed(
+    () => this.blok()?.buttonLink?.linktype === 'url',
+  );
 }
