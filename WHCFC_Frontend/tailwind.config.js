@@ -7,13 +7,15 @@ module.exports = {
     'items-center',
     // Grid
     'md:grid-cols-4', 'md:grid-cols-3',
+    // Gap
+    'gap-0', 'gap-1', 'gap-2', 'gap-4', 'gap-8',
     // Typography
     'md:text-3xl', 'md:text-4xl', 'md:text-6xl', 'md:text-xl', 'md:text-2xl', 'text-main', 'text-title',
     'text-3xl', 'text-4xl', 'text-6xl', 'text-xl', 'text-2xl',
     // Text Alignment
     'text-center', 'text-left', 'md:text-center', 'md:text-left',
     //  Container Scopes
-    'rounded-xl', 'w-1/2', 'overflow-hidden', 'border-0'
+    'rounded-xl', 'md:w-1/2', 'overflow-hidden', 'border-0',
   ],
   theme: {
     extend: {
