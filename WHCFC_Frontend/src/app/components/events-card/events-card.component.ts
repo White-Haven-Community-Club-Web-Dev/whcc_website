@@ -69,12 +69,19 @@ import { RouterLink } from "@angular/router";
             }
         </div>
       
-          @if (blok().link.cached_url) {
-              <a [routerLink]="blok().link.cached_url"
+        @if (blok().link.linktype === 'story' && blok().link.cached_url) {
+            <a [routerLink]="blok().link.cached_url"
                 class="w-full text-center rounded-lg border border-slate-200 mt-auto py-1.5 text-xs p-10 font-semibold text-slate-700 hover:bg-slate-50 hover:text-red-600 transition-colors">
                 Learn More →
             </a>
-          }
+        } @else if (blok().link.linktype === 'url' && (blok().link.url || blok().link.cached_url)) {
+            <a [href]="blok().link.url || blok().link.cached_url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full text-center rounded-lg border border-slate-200 mt-auto py-1.5 text-xs p-10 font-semibold text-slate-700 hover:bg-slate-50 hover:text-red-600 transition-colors">
+                Learn More →
+            </a>
+        }
     </div>
 </article>
   `,
@@ -93,6 +100,8 @@ interface IEventCardContent {
     image: { filename: string, alt: string };
     link: {
         cached_url: string
+        url?: string;
+        linktype: 'story' | 'url';
     };
     tagText: string
 }
