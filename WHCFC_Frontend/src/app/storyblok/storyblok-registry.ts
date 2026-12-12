@@ -8,11 +8,11 @@ export const STORYBLOK_REGISTRY: StoryblokComponentsMap = {
     page: PageComponent,
     scPage: WcccEventsPageComponent,
     campaignBanner: () =>
-    import('../components/campaign-banner/campaign-banner.component')
-        .then(m => m.CampaignBannerComponent),
+        import('../components/campaign-banner/campaign-banner.component')
+            .then(m => m.CampaignBannerComponent),
     announcementCarousel: () =>
-    import('../components/announcement-carousel/announcement-carousel.component')
-        .then(m => m.AnnouncementCarouselComponent),
+        import('../components/announcement-carousel/announcement-carousel.component')
+            .then(m => m.AnnouncementCarouselComponent),
     heroSection: () =>
         import('../components/hero/hero.component').then(m => m.HeroComponent),
 
@@ -74,6 +74,7 @@ export const STORYBLOK_REGISTRY: StoryblokComponentsMap = {
     inPageNav: () => import('../components/in-page-nav/in-page-nav.component').then(m => m.InPageNavComponent),
     inPageNavLink: () => import('../components/in-page-nav-link/in-page-nav-link.component').then(m => m.InPageNavLinkComponent),
     footer: () => import('../components/footer/footer.component').then(m => m.FooterComponent),
+    footerLink: () => import('../components/footer-link/footer-link.component').then(m => m.FooterLinkComponent),
     activeEducationSection: () => import('../components/active-event-card/active-event-card.component').then(m => m.ActiveEventCardComponent),
     container: () => import('../components/container/container.component').then(m => m.ContainerComponent)
 };
