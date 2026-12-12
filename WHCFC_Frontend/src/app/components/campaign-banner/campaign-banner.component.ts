@@ -4,7 +4,6 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 
 interface StoryblokLink {
   id?: string;
@@ -23,8 +22,7 @@ export interface CampaignBannerData {
   title?: string;
   description?: string;
   highlightText?: string;
-  startDate?: string;
-  endDate?: string;
+  dateText?: string;
   location?: string;
   category?: string;
   buttonText?: string;
@@ -34,7 +32,6 @@ export interface CampaignBannerData {
 @Component({
   selector: 'campaign-banner',
   standalone: true,
-  imports: [DatePipe],
   templateUrl: './campaign-banner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -47,8 +44,7 @@ export class CampaignBannerComponent {
     const banner = this.blok();
 
     return !!(
-      banner?.startDate ||
-      banner?.endDate ||
+      banner?.dateText ||
       banner?.location ||
       banner?.category
     );
