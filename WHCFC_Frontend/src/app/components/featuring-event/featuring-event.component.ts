@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-export interface EducationalEventBlok {
+export interface FeaturingEventBlok {
   label?: string;
   title: string;
   date: string;
@@ -19,7 +19,7 @@ export interface EducationalEventBlok {
 }
 
 @Component({
-  selector: 'educational-event',
+  selector: 'featuring-event',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -92,8 +92,8 @@ export interface EducationalEventBlok {
     }
   `,
 })
-export class EducationalEventComponent {
-  readonly blok = input.required<EducationalEventBlok>();
+export class FeaturingEventComponent {
+  readonly blok = input.required<FeaturingEventBlok>();
   readonly learningOutcomes = computed(() =>
     (this.blok().learningOutcomes || '').split('\n').map((line) => line.trim()).filter(Boolean)
   );

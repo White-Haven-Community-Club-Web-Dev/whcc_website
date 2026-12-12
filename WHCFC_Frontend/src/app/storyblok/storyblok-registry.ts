@@ -31,8 +31,8 @@ export const STORYBLOK_REGISTRY: StoryblokComponentsMap = {
     featuredEvents: () =>
         import('../components/featured-events/featured-events.component').then(m => m.FeaturedEventsComponent),
 
-    educationalEvent: () =>
-        import('../components/educational-event/educational-event.component').then(m => m.EducationalEventComponent),
+    featuringEvent: () =>
+        import('../components/featuring-event/featuring-event.component').then(m => m.FeaturingEventComponent),
 
     pathwayBlock: () =>
         import('../components/pathway/pathway.component').then(m => m.PathwayComponent),
