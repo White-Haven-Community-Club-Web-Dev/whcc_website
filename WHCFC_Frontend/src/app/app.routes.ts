@@ -26,7 +26,7 @@ export const routes: Routes = [
             story.content['header'] = (story.content['header'] as any)[0].content
             story.content['footer'] = (story.content['footer'] as any)[0].content
           }
-          console.log(story?.content['footer']);
+    
 
           return story
         } catch (error) {
