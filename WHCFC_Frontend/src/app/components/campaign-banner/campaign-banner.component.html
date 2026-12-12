@@ -102,26 +102,15 @@
       @if (hasProgramDetails()) {
         <div class="mb-6 space-y-3 text-sm sm:text-base">
 
-          <!-- Date -->
-          @if (blok()?.startDate || blok()?.endDate) {
-            <div class="flex items-start gap-3">
-              <span aria-hidden="true" class="text-xl">📅</span>
-
-              <span>
-                @if (blok()?.startDate) {
-                  {{ blok()?.startDate | date:'MMMM d, y' }}
-                }
-
-                @if (blok()?.startDate && blok()?.endDate) {
-                  -
-                }
-
-                @if (blok()?.endDate) {
-                  {{ blok()?.endDate | date:'MMMM d, y' }}
-                }
-              </span>
-            </div>
-          }
+        <!-- Date -->
+        @if (blok()?.dateText) {
+          <div class="flex items-start gap-3">
+            <span aria-hidden="true" class="text-xl">📅</span>
+            <span class="whitespace-pre-line">
+              {{ blok()?.dateText }}
+            </span>
+          </div>
+        }
 
           <!-- Location -->
           @if (blok()?.location) {
