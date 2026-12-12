@@ -23,8 +23,7 @@ export interface CampaignBannerData {
   title?: string;
   description?: string;
   highlightText?: string;
-  startDate?: string;
-  endDate?: string;
+  dateText?: string;
   location?: string;
   category?: string;
   buttonText?: string;
@@ -47,8 +46,7 @@ export class CampaignBannerComponent {
     const banner = this.blok();
 
     return !!(
-      banner?.startDate ||
-      banner?.endDate ||
+      banner?.dateText ||
       banner?.location ||
       banner?.category
     );
