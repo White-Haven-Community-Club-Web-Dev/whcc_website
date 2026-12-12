@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 export interface EducationalEventBlok {
+  label?: string;
   title: string;
   date: string;
   time: string;
@@ -27,7 +28,11 @@ export interface EducationalEventBlok {
       <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:px-8"
         [class.md:grid-cols-2]="!!event.flyer?.filename">
         <div class="min-w-0">
-          <p class="text-sm font-bold uppercase tracking-wider text-emerald-800">Featured educational session</p>
+          @if (event.label) {
+            <p class="text-sm font-bold uppercase tracking-wider text-emerald-800">
+              {{ event.label }}
+            </p>
+          }
           <h2 class="mt-3 font-title text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
             {{ event.title }}
           </h2>
