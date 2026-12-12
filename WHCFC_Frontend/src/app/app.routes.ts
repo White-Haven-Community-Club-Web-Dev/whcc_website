@@ -17,10 +17,18 @@ export const routes: Routes = [
           const { data, error } = await client.stories.get(slug, {
             query: {
               version: environment.sbVersion as any,
+              resolve_relations: 'page.header,page.footer'
             },
           });
           if (error) throw error;
-          return data?.story;
+          let story = data?.story;
+          if (story && story?.content?.component === "page") {
+            story.content['header'] = (story.content['header'] as any)[0].content
+            story.content['footer'] = (story.content['footer'] as any)[0].content
+          }
+          console.log(story?.content['footer']);
+
+          return story
         } catch (error) {
           router.navigateByUrl("not-found")
           throw error
