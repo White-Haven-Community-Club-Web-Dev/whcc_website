@@ -13,7 +13,8 @@ export const routes: Routes = [
         const router = inject(Router);
         try {
           const slug = route.url.map((s) => s.path).join('/') || 'home';
-          if(slug.includes('header') || slug.includes('footer')) throw new Error("not found")
+          if (environment.sbVersion === "published" && slug.includes('header') || slug.includes('footer')) throw new Error("not found");
+
           const client = inject(StoryblokService).getClient();
           const { data, error } = await client.stories.get(slug, {
             query: {
@@ -27,7 +28,7 @@ export const routes: Routes = [
             story.content['header'] = (story.content['header'] as any)[0].content
             story.content['footer'] = (story.content['footer'] as any)[0].content
           }
-    
+
 
           return story
         } catch (error) {
